@@ -119,6 +119,27 @@ section { padding: 120px 22px; }
 .mech p { color: #a1a1a6; margin: 0 auto; max-width: 280px; }
 .mech .m1 { --glow: rgba(255, 120, 200, .55); } .mech .m2 { --glow: rgba(90, 180, 255, .6); } .mech .m3 { --glow: rgba(255, 90, 30, .7); }
 
+/* ---------- feature rows: text beside two phones ---------- */
+.feature { padding-top: 130px; padding-bottom: 130px; }
+.feature.claw { background: linear-gradient(180deg, #f3f0ff 0%, #ece8ff 100%); }
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.split.rev .copy { order: 2; }
+.split .sub { margin-left: 0; }
+.duo { display: flex; gap: 22px; justify-content: center; }
+.duo .phone:nth-child(2) { margin-top: 70px; }
+.ticks { list-style: none; padding: 0; margin: 26px 0 0; color: var(--ink-2); font-size: 17px; font-weight: 500; }
+.ticks li { position: relative; padding-left: 30px; margin: 10px 0; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 14px; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; background: #8a5cff;
+  box-shadow: inset -3px -3px 5px rgba(0, 0, 0, .2), inset 2px 3px 5px rgba(255, 255, 255, .5); }
+
+/* ---------- your slime: four phones with captions ---------- */
+.you { background: #fff6ee; }
+.show { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 64px; }
+.show figure { margin: 0; text-align: center; }
+.show .phone { margin: 0 auto 22px; }
+.show figcaption b { display: block; font-size: 22px; letter-spacing: -.02em; margin-bottom: 4px; }
+.show figcaption > span { color: var(--ink-2); font-size: 15px; }
+
 /* ---------- bento ---------- */
 .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 64px; }
 .tile { background: var(--card); border-radius: var(--radius); padding: 40px 36px; overflow: hidden; position: relative; box-shadow: 0 1px 0 var(--line); }
@@ -168,6 +189,9 @@ footer .right { margin-left: auto; }
 .legal li { margin: 8px 0; }
 
 /* ---------- small screens ---------- */
+@media (max-width: 1100px) and (min-width: 861px) {
+  .show .phone.sm { width: 190px; }
+}
 @media (max-width: 860px) {
   section { padding: 90px 20px; }
   .nav-links a.hide-sm { display: none; }
@@ -179,6 +203,12 @@ footer .right { margin-left: auto; }
   .stage .p2 { transform: translateX(-130px) translateY(60px) rotate(-8deg) scale(.8); }
   .stage .p3 { transform: translateX(130px) translateY(60px) rotate(8deg) scale(.8); }
   .bento { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; gap: 40px; }
+  .split.rev .copy { order: 0; }
+  .duo .phone.sm { width: 46%; max-width: 200px; }
+  .duo .phone:nth-child(2) { margin-top: 40px; }
+  .show { grid-template-columns: repeat(2, 1fr); gap: 34px 16px; }
+  .show .phone.sm { width: 100%; max-width: 190px; }
   .tile.big, .tile.tall, .tile.third, .tile.half { grid-column: auto; }
   .tile.big, .tile.tall { min-height: 560px; }
   .tile.big { min-height: 0; padding-bottom: 0; }
